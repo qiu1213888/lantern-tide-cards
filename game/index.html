@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Tide — a night-harbor trick duel</title>
+<meta name="description" content="Lantern Tide: an original trick-taking card duel against Captain Maren on a lantern-lit harbor. Offline, keyboard and mouse.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage" aria-label="Lantern Tide card game">
+  <!-- The whole game is drawn on one canvas: harbor scene, table, cards and HUD.
+       A fixed 1280x720 logical size keeps layout identical on every desktop. -->
+  <canvas id="board" width="1280" height="720" tabindex="0"
+    aria-label="Lantern Tide. Use arrow keys and Enter, number keys, or the mouse to play a card."></canvas>
+  <p id="fallback">Lantern Tide needs JavaScript and a desktop browser canvas.</p>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

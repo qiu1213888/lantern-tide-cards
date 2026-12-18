@@ -1,0 +1,55 @@
+/* Lantern Tide page shell.
+   The game itself is canvas-drawn; CSS only centers it, keeps the 16:9
+   stage intact at any window size, and paints the deep-water backdrop
+   that shows around the stage on very wide or tall screens. */
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: #04121f;
+  overflow: hidden;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+body {
+  /* A soft radial glow behind the stage, like lantern light on water. */
+  background:
+    radial-gradient(1100px 520px at 50% 38%, #123a52 0%, #082437 52%, #04121f 100%);
+}
+
+#stage {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+#board {
+  /* Largest 16:9 box that fits the window; the canvas backing store
+     stays 1280x720 so hit-testing math never changes with window size. */
+  width: min(100vw, calc(100vh * 16 / 9));
+  height: min(100vh, calc(100vw * 9 / 16));
+  display: block;
+  outline: none;
+  cursor: pointer;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.65);
+  border-radius: 6px;
+  background: #07263c;
+}
+
+#board:focus-visible {
+  outline: 3px solid #ffc65c;
+  outline-offset: 3px;
+}
+
+/* Shown only if the module script fails to boot (main.js hides it). */
+#fallback {
+  position: absolute;
+  color: #cfe6f2;
+  font-size: 18px;
+  letter-spacing: 0.04em;
+  pointer-events: none;
+}
